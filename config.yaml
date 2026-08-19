@@ -1,0 +1,44 @@
+
+data_dir: "dataset/classification"
+classes: ["with_mask", "incorrect_mask", "without_mask"]
+
+# --- Image sizes ---
+classifier_img_size: 224
+
+# --- Split ratios (Methodology 3.2: stratified 70/15/15) ---
+train_ratio: 0.70
+val_ratio: 0.15
+test_ratio: 0.15
+seed: 42
+
+# --- Training hyperparameters (classifiers, incl. yolov8n-cls) ---
+epochs: 50
+batch_size: 32
+lr: 0.0001
+lr_decay_per_epoch: 0.0001
+early_stop_patience: 5
+
+# --- Augmentation (industrial simulation, see augmentations.py) ---
+augmentation:
+  zoom_range: [0.8, 1.2]
+  perspective_shear_deg: 15
+  rotation_deg: 25
+  brightness_pct: 0.30
+  contrast_pct: 0.25
+  occlusion_frac: [0.05, 0.15]
+
+  synthetic_mask_overlay_prob: 0.0
+
+# --- Three-class synthesis (make_three_class.py, Methodology 3.2) ---
+three_class:
+
+  min_synth_correct_frac: 0.20
+
+# --- Evaluation ---
+crowd_sizes: [1, 3, 5, 8]    # subjects-in-frame counts for the degradation curve
+n_sample_preds: 12
+
+# --- Output folders ---
+results_dir: "./results"
+weights_dir: "./weights"
+runs_dir: "./runs"
